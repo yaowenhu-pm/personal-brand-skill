@@ -1,36 +1,38 @@
-# personal-brand-skill
+# 把一段经历写成可信的个人介绍
 
-一个可直接复用的 Agent Skill：**用 AI 把简历、个人主页和全平台身份打磨成一套自洽的个人品牌系统**。
+用同一组事实写简历、做个人主页和更新公开简介。仓库名是 `personal-brand-skill`，安装后使用的技能名是 **`personal-brand-builder`**。
 
-来自一次真实的约 10 小时 Claude Code 会话（2026-07-26）：从"往 docx 简历里补一段实习经历"开始，最终完成了——
+## 先试一段经历
 
-- 简历三轮迭代：docx 增补 → 全面审校 → LaTeX 重写单页版 → 两轮外部评审的批判性采纳
-- 个人主页完整重构：四版设计方向试错 → 参照站风格移植 → framework-free 实现 → 深浅色 / 移动端 / 部署验证
-- GitHub 账号改名的全量迁移善后（Pages 仓库、README 链接、CORS 白名单、OAuth 白名单）
-- 全平台头像 / 昵称 / 简介 / 域名 / 邮箱的统一策略
+下面是虚构示例。假设你负责导出流程的需求定义和验收，开发由工程师完成，目前没有节省工时的数据。
 
-## 使用
-
-把 [SKILL.md](SKILL.md) 放进你的 Agent Skills 目录（Claude Code：`~/.claude/skills/personal-brand-builder/SKILL.md`，或项目内 `.claude/skills/`），对 AI 说"帮我改简历 / 做个人主页 / 统一个人品牌"即可触发。
-
-Skill 遵循 [Agent Skills](https://agentskills.io) 开放标准，兼容 Claude Code 及其他支持 SKILL.md 的智能体。
-
-## 仓库结构
-
-| 路径 | 内容 |
+| 用在哪里 | 可以怎样写 |
 |---|---|
-| `SKILL.md` | 可复用的 skill：四个工作流 + 审校清单 + 迁移清单 + 命令速查 |
-| `docs/session-transcript.md` | 产出本 skill 的完整对话记录（整理脱敏版，166 段） |
+| 初稿 | 负责导出体验优化，大幅提升用户效率。 |
+| 简历 | 定义导出流程的任务状态和验收标准，覆盖重复点击、网络中断与失败重试。 |
+| 主页 | 用户点两次“导出”，应该出现几份文件？我把这个问题拆成三种任务状态，让用户能判断该等待还是重试。 |
 
-## 对话记录说明
+保留能说明个人贡献的动作。没有前后对比数据时，删去“大幅提升”。若后续拿到数据，补上样本范围、统计时间和比较基准。
 
-`docs/session-transcript.md` 保留了全部用户消息与助手文字回复，按时间顺序排列，可以看到每个决策的来龙去脉——包括三次被否掉的设计方案、两轮外部评审的逐条判断、以及账号改名踩的所有坑。已移除：手机号、微信号、内部平台链接、系统提示与工具调用细节。
+## 选一个任务
 
-## 成果
+- [校对简历](SKILL.md#工作流一简历)　先核日期、职责和数字，再压缩篇幅。
+- [搭建主页](SKILL.md#工作流二个人主页github-pages)　让读者能从一条主张找到一个实际作品。
+- [统一公开资料](SKILL.md#工作流三全平台身份统一)　先核事实，再按读者决定保留多少信息。
+- [迁移 GitHub 账号](SKILL.md#工作流四账号改名迁移清单)　同时检查站点、仓库、登录和旧链接。
 
-- 主页：https://yaowenhu-pm.github.io
-- 简历与主页内容同源，全平台身份统一为 `胡耀文-PM` / `yaowenhu-pm`
+## 安装
 
-## License
+将 [SKILL.md](SKILL.md) 放入当前助手的技能目录，目录名为 `personal-brand-builder`。例如 Claude Code 可使用 `~/.claude/skills/personal-brand-builder/SKILL.md`。已有同名版本时先比对，保留一份生效版本。
+
+> 用 personal-brand-builder 帮我审这段经历。先指出需要补证据的数字和时间，再分别写一条简历和一段主页介绍。缺信息的地方留待核实。
+
+## 案例与版本
+
+这套方法来自 2026 年 7 月的一次简历和主页调整。[当时的整理记录](docs/session-transcript.md)保留了被否决的方向、审校取舍和账号迁移的过程。记录中的页面结构和工具版本只对应当时的环境。
+
+[当前主页](https://yaowenhu.cn/) · [技能合集](https://github.com/yaowenhu-pm/yaowenhu-skills)
+
+### 许可
 
 MIT
